@@ -1,0 +1,24 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Delivery Note",
+  "enabled": 1,
+  "modified": "2026-12-12 16:15:32.643272",
+  "module": null,
+  "name": "Return Warehouse",
+  "script": "frappe.ui.form.on(\"Delivery Note Item\",{\n    custom_return_condition(frm,cdt,cdn){\n        if(frm.doc.is_return){\n            let row =locals[cdt][cdn];\n            if(row.custom_return_condition){\n                let warehouse =\"Return \" +row.custom_return_condition +\" - OB\";\n                frappe.model.set_value(cdt,cdn,\"warehouse\",warehouse);\n            }\n        }}\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Production Plan",
+  "enabled": 1,
+  "modified": "2026-12-12 16:53:46.381814",
+  "module": "Obsidion",
+  "name": "Production Plan",
+  "script": "frappe.ui.form.on(\"Production Plan\",{\n    refresh(frm){\n        if(frm.doc.docstatus == 0 && !frm.doc.get_items_from){\n            frm.add_custom_button(\"Calculate Size Split\",function(){\n                let rows =frm.doc.po_items || [];\n                let percent =[];\n                for(let row of rows){\n                    percent.push(flt(row.custom_size_percentage));\n                }\n                frappe.call({\n                    method: \"obsidian.production_plan.calculate_qty\",\n                    args:{\n                        total:frm.doc.custom_total_pairs,\n                        percentages:JSON.stringify(percent)\n                    },\n                    freeze:true,\n                    callback: function(r){\n                        for(let i = 0;i < rows.length;i++){\n                            rows[i].planned_qty = r.message[i];\n                        }\n                        frm.refresh_field(\"po_items\");\n                        frm.dirty();\n                    }\n                });});\n        }\n    }\n});",
+  "view": "Form"
+ }
+]
