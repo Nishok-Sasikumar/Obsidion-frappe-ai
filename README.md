@@ -1,33 +1,21 @@
-### Obsidion
+# Obsidion - AI Assisted ERPNext Customizations
 
-A retail and manufacturing company
+## Project Overview
 
-### Installation
+Obsidion is a footwear manufacturing and retail ERP project developed using Frappe Framework and ERPNext. I extended my existing project with AI integration, real-time communication and interactive visualizations to automate business processes and improve the user experience.
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+## Customizations
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app obsidian
-```
+### 1. Live Stock Reservation Control Center
 
-### Contributing
+I created a custom Desk Page using `reservation_control.py`, `reservation_control.js` and `reservation_control.json` to display stock reservation details. I used Frappe ORM to fetch reservation data and registered `doc_events` in `hooks.py`. I used `frappe.publish_realtime()` and `frappe.realtime.on()` with Socket.IO to update the reservation details automatically without refreshing the page.
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+### 2. Transaction Replay
 
-```bash
-cd apps/obsidian
-pre-commit install
-```
+I created `transaction_replay.py` and `transaction_replay.js` to visualize the complete transaction flow of a Sales Order. I used `doctype_js` in `hooks.py` to add a custom button in Sales Order. Using Frappe ORM, I fetched related documents such as Stock Reservation Entries, Delivery Notes, Sales Invoices and Payment Entries. I used SVG, JavaScript timers and Frappe Dialog to implement interactive document visualization, replay controls and dependency tracking.
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+### 3. AI BOM Copilot - Visual Manufacturing Studio
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+I created `ai_bom.py` and `ai_bom.js` to integrate an AI chatbot inside the BOM form using `doctype_js` in `hooks.py`. I integrated NVIDIA NIM API to generate and modify BOMs based on natural language instructions. I used structured JSON responses, whitelisted methods and Frappe Document API to validate materials and create draft BOMs.
 
-### License
-
-mit
+I also implemented interactive simulations for material cutting, virtual shoe assembly, manufacturing stock availability, cost optimization, size grading, production flow and what-if analysis using JavaScript, SVG and Canvas.
