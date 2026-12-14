@@ -1,0 +1,167 @@
+{
+    "actions": [],
+    "allow_bulk_edit": 1,
+    "allow_rename": 1,
+    "creation": "2026-12-14 10:00:00.000000",
+    "doctype": "DocType",
+    "editable_grid": 0,
+    "engine": "InnoDB",
+    "field_order": [
+        "memory_type",
+        "key",
+        "value",
+        "description",
+        "product_family",
+        "material_category",
+        "company",
+        "status",
+        "is_active",
+        "approved_by",
+        "approved_on",
+        "section_break_1",
+        "source_conversation",
+        "source_user"
+    ],
+    "fields": [
+        {
+            "fieldname": "memory_type",
+            "fieldtype": "Select",
+            "label": "Memory Type",
+            "options": "Approved Preference\nSize Grading Rule\nMaterial Specification\nCost Constraint\nProcess Parameter",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "key",
+            "fieldtype": "Data",
+            "label": "Key",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "value",
+            "fieldtype": "Long Text",
+            "label": "Value (JSON)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "product_family",
+            "fieldtype": "Link",
+            "label": "Product Family",
+            "options": "Item"
+        },
+        {
+            "fieldname": "material_category",
+            "fieldtype": "Data",
+            "label": "Material Category",
+            "description": "e.g. leather, outsole, adhesive"
+        },
+        {
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "label": "Company",
+            "options": "Company",
+            "reqd": 1,
+            "default": "__user_default_company",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nPending Approval\nRejected\nArchived",
+            "default": "Pending Approval",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "Active",
+            "default": 0
+        },
+        {
+            "fieldname": "approved_by",
+            "fieldtype": "Link",
+            "label": "Approved By",
+            "options": "User",
+            "read_only": 1
+        },
+        {
+            "fieldname": "approved_on",
+            "fieldtype": "Datetime",
+            "label": "Approved On",
+            "read_only": 1
+        },
+        {
+            "fieldname": "section_break_1",
+            "fieldtype": "Section Break",
+            "label": "Source"
+        },
+        {
+            "fieldname": "source_conversation",
+            "fieldtype": "Data",
+            "label": "Source Conversation ID",
+            "read_only": 1
+        },
+        {
+            "fieldname": "source_user",
+            "fieldtype": "Link",
+            "label": "Created By",
+            "options": "User",
+            "read_only": 1,
+            "default": "__user"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2026-12-14 10:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Obsidion",
+    "name": "AI BOM Memory",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Manufacturing Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Manufacturing User",
+            "share": 0,
+            "write": 0
+        }
+    ],
+    "row_format": "Dynamic",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": []
+}

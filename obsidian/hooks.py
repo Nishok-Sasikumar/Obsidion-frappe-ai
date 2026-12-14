@@ -304,3 +304,20 @@ override_whitelisted_methods = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+_reservation_event = "obsidian.obsidion.page.reservation_control.reservation_control.notify_dashboard"
+doc_events.update({
+    "Stock Reservation Entry": dict.fromkeys(("on_update", "on_update_after_submit", "on_cancel"), _reservation_event),
+    "Sales Order": dict.fromkeys(("on_update", "on_update_after_submit"), _reservation_event),
+})
+
+doctype_js = {
+    "Sales Order": "public/js/transaction_replay.js",
+    "BOM": "public/js/ai_bom.js"
+}
+
+# Scheduler for adaptive manufacturing learning (disabled by default)
+# scheduler_events = {
+#     "daily": [
+#         "obsidian.ai_bom.run_adaptive_learning"
+#     ]
+# }
